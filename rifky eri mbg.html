@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CineTrack - Pelacak Film Pribadi</title>
+<style>
+body{
+font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+margin:0;
+background-color: #060913; /* Hitam Angkasa Pekat */
+color: #f1f5f9; /* Teks Putih Bersih */
+scroll-behavior: smooth; /* Membuat efek scroll menjadi halus saat menu diklik */
+}
+
+/* ================= GAYA HEADER (HERO IMAGE DENGAN FADE) ================= */
+header {
+position: relative;
+height: 60vh; 
+min-height: 400px;
+background-image: url('https://film-grab.com/wp-content/uploads/2015/05/63-1031.jpg'); 
+background-size: cover;
+background-position: center 20%;
+background-repeat: no-repeat;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+overflow: hidden;
+border-bottom: 2px solid #0284c7;
+}
+
+.hero-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: 
+  radial-gradient(circle, rgba(6,9,19,0.2) 20%, rgba(6,9,19,0.8) 70%, #060913 100%),
+  linear-gradient(to bottom, transparent 50%, #060913 100%);
+z-index: 1;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+padding: 0 20px;
+max-width: 800px;
+}
+
+header h1 {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: 3.5rem;
+letter-spacing: 3px;
+margin: 0 0 15px 0;
+background: linear-gradient(to right, #38bdf8, #ffffff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+header p {
+font-size: 1.25rem;
+color: #e2e8f0;
+font-weight: 400;
+letter-spacing: 1px;
+margin-bottom: 30px;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= GAYA MENU NAVIGASI ================= */
+.menu{
+background-color: rgba(15, 23, 42, 0.95);
+text-align:center;
+padding:0;
+border-bottom: 1px solid #1e293b;
+position: sticky;
+top: 0;
+z-index: 1000;
+backdrop-filter: blur(8px);
+}
+.menu a{
+display: inline-block;
+color:#94a3b8;
+text-decoration:none;
+padding: 20px 30px;
+font-weight: 500;
+font-size: 0.95rem;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+}
+.menu a:hover{
+color: #38bdf8;
+background-color: rgba(34, 211, 238, 0.05);
+border-bottom: 2px solid #38bdf8;
+}
+
+/* ================= LAYOUT KONTEN PUSAT ================= */
+.content{
+width:85%;
+max-width: 1100px;
+margin: 0 auto;
+padding:40px 20px;
+box-sizing:border-box;
+}
+.section {
+padding: 60px 0;
+border-bottom: 1px solid #1e293b;
+}
+.section-title{
+font-family: 'Playfair Display', Georgia, serif;
+font-size: 2rem;
+color:#38bdf8;
+margin-bottom: 30px;
+position: relative;
+display: inline-block;
+}
+.highlight{
+color:#22d3ee; 
+font-weight:600;
+}
+
+/* ================= GAYA FORMULIR TAMBAH FILM ================= */
+.formulir{
+margin-top:30px;
+border: 1px solid #1e293b;
+background-color: #0f172a;
+padding: 30px;
+border-radius: 16px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.formulir h3 {
+margin-top: 0;
+font-size: 1.3rem;
+margin-bottom: 25px;
+color: #f1f5f9;
+}
+.formulir label {
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #94a3b8;
+font-weight: 600;
+}
+.formulir input[type="text"], .formulir input[type="date"], .formulir select, .formulir textarea {
+background-color: #060913;
+border: 1px solid #1e293b;
+color: white;
+padding: 12px;
+width: 100%;
+box-sizing: border-box;
+border-radius: 8px;
+margin-top: 8px;
+margin-bottom: 20px;
+font-size: 0.95rem;
+font-family: inherit;
+transition: border 0.3s ease;
+}
+.formulir textarea {
+resize: vertical;
+min-height: 80px;
+}
+.formulir input[type="text"]:focus, .formulir input[type="date"]:focus, .formulir select:focus, .formulir textarea:focus {
+border-color: #38bdf8;
+outline: none;
+}
+.formulir input[type="submit"] {
+background: linear-gradient(to right, #ec4899, #f43f5e); 
+color: white;
+border: none;
+padding: 14px 20px;
+cursor: pointer;
+font-weight: 600;
+letter-spacing: 1px;
+border-radius: 8px;
+width: 100%;
+margin-top: 10px;
+transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.formulir input[type="submit"]:hover {
+transform: translateY(-2px);
+opacity: 0.95;
+}
+
+/* ================= GAYA TABEL RIWAYAT PENGATURAN FILM ================= */
+.film-table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0 10px;
+margin-top: 20px;
+}
+.film-table th {
+padding: 15px 20px;
+text-align: left;
+color: #94a3b8;
+font-weight: 600;
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.film-table td {
+padding: 20px;
+background-color: #0f172a;
+border-top: 1px solid #1e293b;
+border-bottom: 1px solid #1e293b;
+vertical-align: top;
+}
+.film-table td:first-child {
+border-left: 1px solid #1e293b;
+border-top-left-radius: 12px;
+border-bottom-left-radius: 12px;
+}
+.film-table td:last-child {
+border-right: 1px solid #1e293b;
+border-top-right-radius: 12px;
+border-bottom-right-radius: 12px;
+}
+.rating-star {
+color: #eab308; 
+font-weight: bold;
+}
+.review-text {
+color: #94a3b8;
+font-style: italic;
+font-size: 0.9rem;
+margin-top: 5px;
+line-height: 1.4;
+}
+.empty-message {
+text-align: center;
+color: #475569;
+font-style: italic;
+padding: 30px !important;
+}
+
+/* ================= GAYA GRID STATISTIK MINIMALIS ================= */
+.stats-grid {
+display: flex;
+gap: 25px;
+margin-top: 20px;
+}
+.stats-card {
+flex: 1;
+background-color: #0f172a;
+padding: 30px 20px;
+border-radius: 16px;
+text-align: center;
+border: 1px solid #1e293b;
+}
+.stats-card.card-pink { border-top: 4px solid #ec4899; } 
+.stats-card.card-yellow { border-top: 4px solid #eab308; } 
+.stats-card.card-red { border-top: 4px solid #ef4444; } 
+
+.stats-number {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: 2.5rem;
+font-weight: bold;
+color: #f1f5f9;
+margin: 15px 0 5px 0;
+}
+.stats-card p {
+color: #94a3b8;
+font-size: 0.9rem;
+margin: 0;
+}
+
+footer{
+background:#060913;
+color:#475569;
+text-align:center;
+padding:30px;
+border-top: 1px solid #1e293b;
+font-size: 0.85rem;
+letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+  <h1>CineTrack</h1>
+  <p>Catat, Rating, dan Ulas Film Yang Kamu Tonton</p>
+</div>
+</header>
+
+<div class="menu">
+<a href="#beranda">Beranda</a>
+<a href="#riwayat">Riwayat Film</a>
+<a href="#statistik">Statistik</a>
+</div>
+
+<div class="content">
+<!-- ================= SEGMEN BERANDA ================= -->
+<div id="beranda" class="section">
+<h2 class="section-title">Jurnal Nonton Kamu</h2>
+<p style="color: #94a3b8; line-height: 1.6;">
+Selamat datang di CineTrack. Tempat terbaik untuk mendokumentasikan perjalanan sinematikmu secara personal.
+</p>
+
+<div class="formulir">
+<h3>+ Tambah Film yang Selesai Ditonton</h3>
+<form id="movieForm">
+<label>Judul Film</label>
+<input type="text" id="movieTitle" placeholder="Masukkan judul film..." required>
+
+<label>Tanggal Nonton</label>
+<input type="date" id="movieDate" required>
+
+<label>Berikan Rating</label>
+<select id="movieRating">
+<option value="5">⭐⭐⭐⭐⭐ (Sempurna)</option>
+<option value="4">⭐⭐⭐⭐ (Bagus Banget)</option>
+<option value="3">⭐⭐⭐ (Lumayan)</option>
+<option value="2">⭐⭐ (Biasa Aja)</option>
+<option value="1">⭐ (Buruk)</option>
+</select>
+
+<label>Review / Ulasan Singkat</label>
+<textarea id="movieReview" placeholder="Tulis pendapatmu tentang film ini... (opsional)"></textarea>
+
+<input type="submit" value="Simpan ke Jurnal">
+</form>
+</div>
+</div>
+
+<!-- ================= SEGMEN RIWAYAT FILM ================= -->
+<div id="riwayat" class="section">
+<h2 class="section-title">Riwayat Film</h2>
+<p style="color: #94a3b8;">Daftar lengkap seluruh karya sinema yang telah berhasil kamu selesaikan:</p>
+<table class="film-table">
+<thead>
+<tr>
+<th style="width: 45%;">Judul & Review</th>
+<th style="width: 25%;">Tanggal Ditonton</th>
+<th style="width: 30%;">Rating Kamu</th>
+</tr>
+</thead>
+<tbody id="movieListBody">
+<tr id="emptyRow">
+  <td colspan="3" class="empty-message">Belum ada film di jurnal. Tambahkan film di atas untuk mengisi riwayat!</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ================= SEGMEN STATISTIK ================= -->
+<div id="statistik" class="section">
+<h2 class="section-title">Statistik Menonton</h2>
+<p style="color: #94a3b8;">Analisis data otomatis berdasarkan film yang telah kamu input:</p>
+<div class="stats-grid">
+<div class="stats-card card-pink">
+<h3>Total Film</h3>
+<div class="stats-number" id="totalMoviesCount">0</div>
+<p>Film Selesai</p>
+</div>
+<div class="stats-card card-yellow">
+<h3>Rating Rata-Rata</h3>
+<!-- Menggantikan estimasi jam menjadi kalkulasi rating riil -->
+<div class="stats-number" id="averageRatingCount">0.0</div>
+<p>Skor Bintang</p>
+</div>
+<div class="stats-card card-red">
+<h3>Review Ditulis</h3>
+<div class="stats-number" id="totalReviewsCount">0</div>
+<p>Ulasan Film</p>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+Copyright © 2026 CineTrack Inc. All Rights Reserved.
+</footer>
+
+<!-- ================= LOGIKA JAVASCRIPT ================= -->
+<script>
+let totalMovies = 0;
+let totalReviews = 0;
+let sumOfRatings = 0;
+
+document.getElementById('movieForm').addEventListener('submit', function(e) {
+  e.preventDefault(); 
+
+  const title = document.getElementById('movieTitle').value;
+  const dateInput = document.getElementById('movieDate').value;
+  const ratingValue = parseInt(document.getElementById('movieRating').value);
+  const review = document.getElementById('movieReview').value;
+
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  const formattedDate = new Date(dateInput).toLocaleDateString('id-ID', options);
+
+  const listBody = document.getElementById('movieListBody');
+  const emptyRow = document.getElementById('emptyRow');
+
+  if (emptyRow) {
+    emptyRow.remove();
+  }
+
+  const newRow = document.createElement('tr');
+  
+  let movieColumnHTML = `<td><span class="highlight">${title}</span>`;
+  if (review.trim() !== "") {
+    movieColumnHTML += `<div class="review-text">"${review}"</div>`;
+    totalReviews++; 
+  }
+  movieColumnHTML += `</td>`;
+
+  // Membuat visualisasi bintang sesuai nilai rating angka
+  const starsVisual = "⭐".repeat(ratingValue);
+
+  newRow.innerHTML = `
+    ${movieColumnHTML}
+    <td>${formattedDate}</td>
+    <td><span class="rating-star">${starsVisual}</span></td>
+  `;
+
+  listBody.insertBefore(newRow, listBody.firstChild);
+
+  // Kalkulasi data statistik terbaru
+  totalMovies++;
+  sumOfRatings += ratingValue;
+  const averageRating = (sumOfRatings / totalMovies).toFixed(1);
+
+  // Update tampilan teks
+  document.getElementById('totalMoviesCount').innerText = totalMovies;
+  document.getElementById('totalReviewsCount').innerText = totalReviews;
+  document.getElementById('averageRatingCount').innerText = averageRating;
+
+  document.getElementById('movieForm').reset();
+});
+</script>
+
+</body>
+</html>
+```[cite: 1]
